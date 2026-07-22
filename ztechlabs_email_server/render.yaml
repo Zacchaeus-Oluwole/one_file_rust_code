@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ztechlabs_email_server
+    runtime: rust
+    plan: free
+    buildCommand: cargo build --release
+    startCommand: ./target/release/email-service
+    envVars:
+      - key: GMAIL_ADDRESS
+        sync: false          # you set the value in the dashboard, not in git
+      - key: GMAIL_APP_PASSWORD
+        sync: false
